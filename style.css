@@ -4,74 +4,39 @@
 */
 
 :root {
-    /* Colors - Elegant / Soft Female-Oriented Palette */
-    --color-primary: #FDF5F7;
-    /* Pale soft pink background */
-    --color-primary-dark: #E8D3D9;
-    /* Darker dusty pink */
-    --color-secondary: #F8F4F0;
-    /* Creamy beige */
+    /* Luxury Gold Palette - Global Overhaul */
+    --color-primary: #C5A065;
+    /* Metallic Gold */
+    --color-primary-light: #E6D2B5;
+    /* Champagne */
+    --color-primary-dark: #8E7348;
+    /* Antique Gold */
 
-    --color-accent: #C5A065;
-    /* Champagne Gold */
-    --color-accent-gold: #D4AF37;
-    /* Rich Gold */
-    --color-accent-pink: #D8829D;
-    /* Muted Rose Pink (not hot pink) */
+    --color-bg-white: #FAF8F5;
+    /* Warm Cream White */
+    --color-bg-alt: #F4EBE2;
+    /* Soft Beige */
+    --color-bg-accent: #3E3632;
+    /* Deep Mocha */
 
-    --color-text-main: #5D4D4A;
-    /* Warm dark brown-gray */
-    --color-text-light: #8E7D7A;
-    /* Muted taupe text */
+    --color-text-main: #5A4D45;
+    /* Deep Warm Brown/Gray */
+    --color-text-light: #8C8077;
+    /* Soft Taupe */
+    --color-text-accent: #C5A065;
+    /* Gold Accent */
 
-    --color-bg-white: #FFFFFF;
-    --color-bg-gloss: linear-gradient(180deg, #FFFFFF 0%, #FDF5F7 100%);
-
-    /* Gradients */
-    --gradient-gold: linear-gradient(135deg, #E6C894 0%, #F8E8C0 50%, #CFA56B 100%);
-    --gradient-soft: linear-gradient(to bottom, #FFFFFF, #FAF3F5);
-
-    /* Typography */
     --font-heading: 'Noto Serif JP', serif;
     --font-body: 'Zen Kaku Gothic New', sans-serif;
-    --font-en: 'Playfair Display', serif;
-    /* Need to add this to HTML if not present, otherwise fallback */
+    --font-english: 'Playfair Display', serif;
 
-    /* Spacing */
-    --spacing-sm: 1.5rem;
-    --spacing-md: 3rem;
-    --spacing-lg: 5rem;
-    --spacing-xl: 10rem;
+    --shadow-soft: 0 10px 30px rgba(90, 77, 69, 0.05);
+    --shadow-hover: 0 20px 40px rgba(197, 160, 101, 0.15);
+    /* Gold tinted shadow */
 
-    /* Transitions */
-    --transition-base: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-
-    /* Shadows */
-    --shadow-soft: 0 15px 40px rgba(93, 77, 74, 0.05);
-    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.03);
-    --shadow-gold: 0 10px 20px rgba(197, 160, 101, 0.2);
-}
-
-/* Scroll Animation Classes */
-.scroll-hidden {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-    will-change: opacity, transform;
-}
-
-.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Staggered delays for child elements if needed */
-.feature-card:nth-child(2) {
-    transition-delay: 0.2s;
-}
-
-.feature-card:nth-child(3) {
-    transition-delay: 0.4s;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 8rem;
 }
 
 /* Reset & Base */
@@ -88,15 +53,17 @@ html {
 
 body {
     font-family: var(--font-body);
-    background-color: var(--color-bg-white);
+    /* Global Spotlight Atmosphere */
+    background: radial-gradient(circle at 50% 10%, #FFFAFA 0%, #F5F0EB 40%, #E8DFD8 100%);
     color: var(--color-text-main);
-    line-height: 1.8;
-    /* Increased for elegance */
+    line-height: 2.2;
+    /* Very airy and elegant */
     margin: 0;
     padding: 0;
     overflow-x: hidden;
-    letter-spacing: 0.05em;
-    /* Cleaner look */
+    letter-spacing: 0.1em;
+    font-feature-settings: "palt";
+    -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -104,9 +71,12 @@ h2,
 h3 {
     font-family: var(--font-heading);
     color: var(--color-text-main);
-    letter-spacing: 0.05em;
-    font-weight: 400;
-    /* Lighter weight for elegance */
+    letter-spacing: 0.12em;
+    /* Wider for headings */
+    font-weight: 500;
+    line-height: 1.5;
+    /* Tighter than body */
+    font-feature-settings: "palt";
 }
 
 a {
@@ -139,6 +109,10 @@ ul {
 }
 
 /* Responsive Utilities */
+.ib {
+    display: inline-block;
+}
+
 .sp-br {
     display: none;
 }
@@ -211,12 +185,33 @@ ul {
     letter-spacing: 0.1em;
 }
 
+/* Elegant Section Titles */
 .section-title {
-    font-size: 2.8rem;
-    /* Removed heavy gradient */
-    color: var(--color-text-main);
+    font-family: var(--font-english);
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
     display: inline-block;
-    font-weight: 400;
+    position: relative;
+
+    /* Gold Gradient */
+    background: linear-gradient(45deg, #B68D40, #F4E285, #B68D40);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 15px rgba(197, 160, 101, 0.1);
+}
+
+.section-title::after {
+    /* Sophisticated Underline */
+    content: '';
+    display: block;
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #C5A065, transparent);
+    margin: 1rem auto 0;
+    opacity: 0.7;
 }
 
 .section-desc {
@@ -229,45 +224,34 @@ ul {
 /* Buttons */
 /* Buttons - Gold Style */
 /* Buttons - refined elegant gold */
+/* Buttons - Gold Ingot Style */
 .btn {
     display: inline-block;
     padding: 1rem 3rem;
-    border-radius: 50px;
+    border-radius: 2px;
+    /* Sharper corners for luxury */
+    text-decoration: none;
+    font-family: var(--font-heading);
     font-weight: 500;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.15em;
+    transition: all 0.4s ease;
     cursor: pointer;
     position: relative;
     overflow: hidden;
-    color: #5D4D4A;
-    font-family: var(--font-heading);
-    transition: var(--transition-base);
 }
 
 .btn-primary {
-    background: var(--gradient-gold);
+    background: linear-gradient(135deg, #CFAA6D 0%, #E6D2B5 50%, #C5A065 100%);
+    color: #fff;
+    border: 1px solid #E6D2B5;
     box-shadow: 0 10px 20px rgba(197, 160, 101, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    text-shadow: none;
-}
-
-.btn-primary::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
-    opacity: 0;
-    transition: var(--transition-base);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 15px 30px rgba(197, 160, 101, 0.5);
-    background: #D4AF37;
-    /* Solid gold on hover */
-    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(197, 160, 101, 0.4);
+    background: linear-gradient(135deg, #E6D2B5 0%, #C5A065 50%, #B68D40 100%);
 }
 
 .btn-large {
@@ -724,34 +708,101 @@ ul {
     color: var(--color-text-light);
 }
 
-/* CTA */
+/* CTA - Frame & Card Style */
 .cta {
-    background: radial-gradient(circle at 50% 50%, #FFF5F7, #FFF 100%);
-    padding: 120px 0;
+    /* Background simulating a soft room/floral atmosphere */
+    background:
+        radial-gradient(circle at 20% 80%, rgba(216, 130, 157, 0.1), transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(197, 160, 101, 0.1), transparent 60%),
+        #FAF3F5;
+    padding: 80px 0;
     position: relative;
-    overflow: hidden;
+    border-top: 15px solid #D8C6B8;
+    /* Taupe border top */
+    border-bottom: 15px solid #D8C6B8;
+    /* Taupe border bottom */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .cta::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 800px;
-    height: 800px;
-    border: 1px solid rgba(216, 130, 157, 0.1);
-    border-radius: 50%;
-    z-index: 0;
+    display: none;
+    /* Remove old circle decoration */
 }
 
-.cta-title {
-    background: none;
-    -webkit-text-fill-color: initial;
+.cta-card {
+    background: rgba(255, 255, 255, 0.85);
+    /* Semi-transparent white */
+    padding: 4rem 3rem;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.cta-content-wrapper {
+    margin-bottom: 2.5rem;
     color: var(--color-text-main);
-    font-size: 3rem;
+}
+
+.cta-label {
+    font-family: var(--font-english);
+    /* Use Playfair Display */
+    font-size: 1.2rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.cta-main {
+    font-family: var(--font-english);
+    font-size: 3.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    line-height: 1;
+    margin: 0 auto 1.5rem;
+    display: inline-block;
+    border-bottom: 4px solid var(--color-text-main);
+    padding-bottom: 0.2rem;
+}
+
+.cta-sub {
+    font-family: var(--font-heading);
+    /* Noto Serif JP */
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--color-text-main);
+    margin-top: 1rem;
+}
+
+.cta-desc-small {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
     margin-bottom: 2rem;
-    font-weight: 300;
+    font-style: italic;
+    font-family: var(--font-heading);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cta-main {
+        font-size: 2.2rem;
+        /* Scaled down for mobile */
+        border-bottom-width: 3px;
+    }
+
+    .cta-label {
+        font-size: 1rem;
+        letter-spacing: 0.15rem;
+    }
+
+    .cta-sub {
+        font-size: 0.9rem;
+    }
 }
 
 /* Responsive */
@@ -790,8 +841,22 @@ ul {
         padding-right: 0;
     }
 
+    h2.section-title {
+        font-size: 1.6rem;
+        /* Slightly smaller for balance */
+        line-height: 1.6;
+        margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
     .hero-title {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
+        /* Adjusted from 2.5rem */
+        line-height: 1.6;
     }
 
     .features-grid {
@@ -815,64 +880,89 @@ ul {
     }
 }
 
-/* Floating Side Menu */
+/* Floating Menu -> Fixed Bottom Bar (Smartphone Specialized) */
 .floating-menu {
     position: fixed;
-    right: 20px;
-    bottom: 50px;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(197, 160, 101, 0.2);
+    /* Gold border */
     display: flex;
-    flex-direction: column;
-    gap: 15px;
-    z-index: 999;
+    justify-content: space-around;
+    padding: 0.8rem 0;
+    z-index: 1000;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
 }
 
 .float-btn {
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-decoration: none;
-    color: white;
-    font-size: 0.7rem;
-    font-weight: bold;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s ease;
+    color: var(--color-text-main);
+    font-size: 0.8rem;
+    flex: 1;
     text-align: center;
-    line-height: 1.2;
+    position: relative;
+    /* Remove old bubble styles */
+    width: auto;
+    height: auto;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    margin: 0;
+    text-decoration: none;
+    transition: background 0.3s ease;
 }
 
-.float-btn:hover {
-    transform: scale(1.1);
-}
-
-.float-reserve {
-    background: #FF6F61;
-    border: 2px solid white;
-}
-
-.float-line {
-    background: #06C755;
-    border: 2px solid white;
+/* Vertical divider between buttons */
+.float-btn:first-child::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: rgba(0, 0, 0, 0.1);
 }
 
 .float-icon {
     font-size: 1.5rem;
-    margin-bottom: 2px;
+    margin-bottom: 0.2rem;
+    display: block;
 }
 
-@media (max-width: 768px) {
-    .floating-menu {
-        bottom: 20px;
-        right: 15px;
-        gap: 10px;
+.float-reserve .float-icon {
+    color: var(--color-accent-pink);
+}
+
+.float-line .float-icon {
+    color: #06C755;
+    /* LINE Brand Color */
+}
+
+.float-btn span:last-child {
+    font-weight: 500;
+    font-family: var(--font-body);
+}
+
+.float-btn:hover {
+    transform: none;
+    /* No movement on fixed bar */
+    background: rgba(0, 0, 0, 0.02);
+}
+
+/* Ensure bottom bar doesn't cover content on mobile */
+@media (max-width: 900px) {
+    body {
+        padding-bottom: 80px;
     }
 
-    .float-btn {
-        width: 60px;
-        height: 60px;
-        font-size: 0.6rem;
+    .floating-menu {
+        display: flex;
+        /* Ensure visible on mobile */
     }
 }
